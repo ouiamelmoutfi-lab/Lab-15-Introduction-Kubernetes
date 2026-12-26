@@ -25,3 +25,9 @@ kubectl get pods
 ![Manifestes K8s](captures/01-manifestes-k8s.png)
 
 > **Remarque :** Aucun cluster Kubernetes actif (`minikube` / Docker Desktop Kubernetes) n'était configuré sur ce poste lors de la génération. Les commandes `kubectl apply` / `get` / `scale` doivent être exécutées sur un cluster local actif.
+
+## Captures GitHub réelles
+
+**Page principale du dépôt GitHub.**
+
+![Dépôt GitHub](captures/02-github-repo.png)
