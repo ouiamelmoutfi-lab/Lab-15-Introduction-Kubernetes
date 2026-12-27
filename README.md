@@ -49,3 +49,7 @@ Réalisation complète et réelle du Lab 15 sur le cluster **Kubernetes `docker-
 **Figure 11 — Page principale du dépôt GitHub.**
 
 ![Dépôt GitHub Lab 15](captures/11-github-repo.png)
+
+**Figure 12 — Page d'accueil Nginx servie depuis Kubernetes dans le navigateur (`http://localhost:8095/`).**
+
+![Navigateur Nginx K8s](captures/12-browser-nginx.png)
