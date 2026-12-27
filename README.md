@@ -1,37 +1,51 @@
 # Lab 15 — Introduction à Kubernetes : Pods, Deployments et Services
 
-Manifestes Kubernetes conformes aux consignes originales : `pod-nginx.yaml` (`mon-premier-pod`), `deployment-nginx.yaml` (`replicas: 3`), et `service-nginx.yaml` (`NodePort`).
+Réalisation complète et réelle du Lab 15 sur le cluster **Kubernetes `docker-desktop` (`kind`, `v1.36.1`)** : Pod `mon-premier-pod`, Deployment `deployment-nginx` (`replicas: 3`), Service `service-nginx` (`NodePort`), scaling à `5` puis `2`, test de **self-healing**, vérification HTTP via `port-forward`, et nettoyage.
 
-## Exécution
+## Captures réelles Kubernetes
 
-```bash
-kubectl apply -f pod-nginx.yaml
-kubectl get pods
-kubectl describe pod mon-premier-pod
-kubectl logs mon-premier-pod
-kubectl delete pod mon-premier-pod
+**Figure 01 — Contexte et nœud actif (`kubectl config current-context`, `kubectl get nodes -o wide`).**
 
-kubectl apply -f deployment-nginx.yaml -f service-nginx.yaml
-kubectl scale deployment deployment-nginx --replicas=5
-kubectl scale deployment deployment-nginx --replicas=1
-kubectl delete pod -l app=nginx   # test self-healing
-kubectl get pods
-```
+![Cluster Kubernetes](captures/01-cluster-info.png)
 
-## Captures
+**Figure 02 — Validation syntaxique des manifestes YAML (`PyYAML`).**
 
-**Figure 01 — Manifestes YAML créés et validés.**
+![Manifestes YAML](captures/02-manifestes-yaml.png)
 
-![Manifestes K8s](captures/01-manifestes-k8s.png)
+**Figure 03 — Déploiement du Pod `mon-premier-pod` (`kubectl apply -f pod-nginx.yaml`).**
 
-> **Remarque :** Aucun cluster Kubernetes actif (`minikube` / Docker Desktop Kubernetes) n'était configuré sur ce poste lors de la génération. Les commandes `kubectl apply` / `get` / `scale` doivent être exécutées sur un cluster local actif.
+![Pod apply](captures/03-pod-apply.png)
 
-**Figure 02 — Audit structurel complet des manifestes Kubernetes (PyYAML).**
+**Figure 04 — Inspection et logs du Pod (`kubectl describe` & `kubectl logs`).**
 
-![Audit manifestes K8s](captures/02-audit-manifestes.png)
+![Pod describe et logs](captures/04-pod-describe-logs.png)
 
-## Captures GitHub réelles
+**Figure 05 — Suppression du Pod autonome (`kubectl delete -f pod-nginx.yaml`).**
 
-**Page principale du dépôt GitHub.**
+![Pod delete](captures/05-pod-delete.png)
 
-![Dépôt GitHub](captures/03-github-repo.png)
+**Figure 06 — Deployment (`replicas: 3`) et Service `NodePort`.**
+
+![Deployment et Service](captures/06-deployment-service.png)
+
+**Figure 07 — Mise à l'échelle à 5 réplicas (`kubectl scale --replicas=5`).**
+
+![Scale 5](captures/07-scale-5.png)
+
+**Figure 08 — Scale à 2 puis test de self-healing (suppression d'un Pod et recréation automatique).**
+
+![Self-healing](captures/08-self-healing.png)
+
+**Figure 09 — Vérification HTTP Nginx via `kubectl port-forward svc/service-nginx 8095:80`.**
+
+![Test HTTP Nginx](captures/09-nginx-test-http.png)
+
+**Figure 10 — Nettoyage des ressources du Lab (`kubectl delete` & `kubectl get all`).**
+
+![Nettoyage](captures/10-cleanup.png)
+
+## Capture GitHub réelle
+
+**Figure 11 — Page principale du dépôt GitHub.**
+
+![Dépôt GitHub Lab 15](captures/11-github-repo.png)
